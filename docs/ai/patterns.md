@@ -19,11 +19,19 @@ already in the code, named so nobody copies them.
 - **UI copy as `Record<Locale, string>` tables, one module per page.** Every
   string is in `ASK_COPY` (`src/lib/utils/ask-copy.utils.ts:6`), `MAP_COPY`
   (`map-copy.utils.ts`) or `CV_COPY` (`cv-copy.utils.ts`), read through
-  `askCopy`, `mapCopy` or `cvCopy` with `{ key, locale }` (`ask-copy.utils.ts:441`);
+  `askCopy`, `mapCopy` or `cvCopy` with `{ key, locale }` (`ask-copy.utils.ts:440`);
   components alias it as `t` or `tr` (`src/lib/components/ai/DeckMode.svelte:23`).
   A string two pages share goes next to its concept: the language menu's label
   is `LANGUAGE_LABEL` in `locale.utils.ts`, read by `LocaleSelect` itself. Labels for a content enum
   live next to their helper: `STATUS_LABELS` in `src/lib/utils/project.utils.ts:4`.
+  The visit pages are the one English-only table, `VISIT_COPY`
+  (`src/lib/utils/visit-copy.utils.ts`): each page is written for one reader.
+- **A visit page points at the portfolio, it does not restate it.** Each
+  requirement of a visit page's posting (`VISIT_RECIPIENTS`) carries a verdict
+  (direct, adjacent, missing), at most one short clause, and evidence as map
+  ids (`project:oisy`); `visitRows` resolves them to links, and a spec checks
+  every id resolves (`src/lib/utils/visit.utils.spec.ts`). A fact the portfolio
+  already holds is read from `portfolioData`, as the location is.
 - **One locale list.** `LOCALES` (`src/lib/types/portfolio.types.ts`) is the
   list the `Locale` type, the menus, the hreflang links and the API read; every
   per-locale mapping (`HTML_LANG`, `OG_LOCALE`) is a `Record<Locale, string>` in
@@ -32,7 +40,7 @@ already in the code, named so nobody copies them.
   are prerendered per locale); `?lang=` is read in `onMount` with `parseLocale`
   (`src/lib/components/PortfolioApp.svelte:21`). Links carry it with
   `mapPath`, `cvPath`, `askPath` and `evidenceLink` (`locale.utils.ts`,
-  `ask-copy.utils.ts:450`, `src/lib/utils/evidence.utils.ts:11`).
+  `ask-copy.utils.ts:449`, `src/lib/utils/evidence.utils.ts:11`).
 
 ## Leaf ids
 
@@ -107,7 +115,11 @@ then its detail component.
   ...), dispatched by `LeafDetailCard.svelte`. A new leaf kind gets its own.
 - **Tailwind classes with theme tokens** (`bg-card`, `border-border`,
   `text-accent`) from `src/app.css` and `src/lib/styles/theme-variables.css`;
-  no raw colours in components.
+  no raw colours in components. The diff colours (`text-diff-add`,
+  `bg-diff-del-bg`, `text-diff-mid`) are tokens too, used by the visit pages.
+- **One typeface, one exception.** The site is set in JetBrains Mono
+  (`--font-display`). The visit pages set the system sans (`font-sans`) on
+  their root and keep the mono only inside the diff block (`VisitDiff.svelte`).
 - **Icons** from `@lucide/svelte`; the two brand marks it lacks are in
   `components/icons/`.
 - **SEO head per route**, built from the constants in `src/lib/utils/seo.utils.ts`,
