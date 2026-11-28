@@ -106,7 +106,13 @@ const normalise = ({ value, max }: { value: unknown; max: number }): string | un
 	if (typeof value !== 'string') {
 		return undefined;
 	}
-	const trimmed = value.replace(/\s+\n/g, '\n').trim();
+	// Line by line: trailing spaces go and blank lines collapse into one break.
+	const trimmed = value
+		.split('\n')
+		.map((line) => line.trimEnd())
+		.filter((line) => line.length > 0)
+		.join('\n')
+		.trim();
 	return trimmed.length > 0 && trimmed.length <= max ? trimmed : undefined;
 };
 
@@ -396,8 +402,9 @@ const handleGenerate = async ({ req, res }: { req: IncomingMessage; res: ServerR
 	}
 };
 
+// Exported so the end-to-end spec can close it when it is done.
 // eslint-disable-next-line local-rules/prefer-object-params -- node:http's handler signature
-const server = createServer((req, res) => {
+export const server = createServer((req, res) => {
 	const [path] = (req.url ?? '/').split('?');
 
 	if (req.method === 'GET' && path === '/api/ai/health') {
