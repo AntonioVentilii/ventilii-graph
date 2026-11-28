@@ -234,6 +234,16 @@ describe('the API server', () => {
 	});
 
 	describe('guard strikes', () => {
+		/** The address has used its strikes: a valid question no longer reaches the model. */
+		const expectBlocked = async ({ ip, question }: { ip: string; question: string }) => {
+			create.mockResolvedValue(message({ raw: ANSWER }));
+			const blocked = await post({ body: ask(question), ip });
+
+			expect(blocked.status).toBe(429);
+			expect(blocked.body).toMatchObject({ ok: false, error: 'guard_blocked' });
+			expect(create).toHaveBeenCalledTimes(2);
+		};
+
 		it('counts a fresh verdict as a strike and blocks the address after two', async () => {
 			create.mockResolvedValue(message({ raw: OFF_TOPIC }));
 			const ip = '10.0.4.1';
@@ -257,12 +267,23 @@ describe('the API server', () => {
 
 			expect(second.body).toMatchObject({ error: 'guarded', strikesLeft: 0 });
 
-			create.mockResolvedValue(message({ raw: ANSWER }));
-			const blocked = await post({ body: ask('Now a real question'), ip });
+			await expectBlocked({ ip, question: 'Now a real question' });
+		});
 
-			expect(blocked.status).toBe(429);
-			expect(blocked.body).toMatchObject({ ok: false, error: 'guard_blocked' });
-			expect(create).toHaveBeenCalledTimes(2);
+		it('counts a refused and a truncated generation as strikes', async () => {
+			const ip = '10.0.4.2';
+
+			create.mockResolvedValueOnce(message({ raw: {}, stop: 'refusal' }));
+			const refused = await post({ body: ask('Refuse this, then'), ip });
+
+			expect(refused.body).toEqual({ ok: false, error: 'refused' });
+
+			create.mockResolvedValueOnce(message({ raw: {}, stop: 'max_tokens' }));
+			const truncated = await post({ body: ask('Truncate this, then'), ip });
+
+			expect(truncated.body).toEqual({ ok: false, error: 'upstream' });
+
+			await expectBlocked({ ip, question: 'Now a real question, then' });
 		});
 	});
 
