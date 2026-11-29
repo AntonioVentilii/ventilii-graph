@@ -1,5 +1,48 @@
 # Changelog
 
+## [1.11.0](https://github.com/AntonioVentilii/ventilii-graph/compare/v1.10.0...v1.11.0) (2026-11-29)
+
+
+### Features
+
+* **server:** count refused and truncated generations as strikes ([#138](https://github.com/AntonioVentilii/ventilii-graph/issues/138)) ([0936d15](https://github.com/AntonioVentilii/ventilii-graph/commit/0936d154fe0f53036f89d1a82624abe35edaba47))
+
+
+### Bug Fixes
+
+* **server:** simpler whitespace and inline-id cleanup ([#134](https://github.com/AntonioVentilii/ventilii-graph/issues/134)) ([74b26ea](https://github.com/AntonioVentilii/ventilii-graph/commit/74b26eaf35be6656339cfc9df659f71b1348a27d))
+
+
+### Documentation
+
+* **ai:** point the copy helpers' references at their current lines ([#131](https://github.com/AntonioVentilii/ventilii-graph/issues/131)) ([a630a95](https://github.com/AntonioVentilii/ventilii-graph/commit/a630a95b0ea4f2e8a458494ffcf6acc64cba60f5))
+
+
+### Miscellaneous Chores
+
+* drop the em dashes left in comments ([#139](https://github.com/AntonioVentilii/ventilii-graph/issues/139)) ([d33f376](https://github.com/AntonioVentilii/ventilii-graph/commit/d33f376200a735e159e214a991af3fe7ac01c5ec))
+
+
+### Code Refactoring
+
+* **ask:** one AccentPillLink for the header's /ask and challenge links ([#130](https://github.com/AntonioVentilii/ventilii-graph/issues/130)) ([7f295bc](https://github.com/AntonioVentilii/ventilii-graph/commit/7f295bc9c02688337d86a0463b60a1040a2ef71e))
+
+
+### Tests
+
+* **server:** cover the HTTP API end to end ([#135](https://github.com/AntonioVentilii/ventilii-graph/issues/135)) ([e1b615e](https://github.com/AntonioVentilii/ventilii-graph/commit/e1b615e33a0b89644cde3a8130d5c2520fa51c52))
+
+
+### Build System
+
+* **deps:** bump node from `36793bc` to `abe7e5a` ([#128](https://github.com/AntonioVentilii/ventilii-graph/issues/128)) ([fb64f97](https://github.com/AntonioVentilii/ventilii-graph/commit/fb64f97a196c712215c0e90bd33d19c91b1306cd))
+* **deps:** move the lint tooling to minimatch 11 ([#129](https://github.com/AntonioVentilii/ventilii-graph/issues/129)) ([a50d371](https://github.com/AntonioVentilii/ventilii-graph/commit/a50d3710112dc8f74f32958b77b8e9e538658efc))
+
+
+### Continuous Integration
+
+* **deps:** bump actions/create-github-app-token from 3.3.0 to 3.4.0 ([#133](https://github.com/AntonioVentilii/ventilii-graph/issues/133)) ([9aa8416](https://github.com/AntonioVentilii/ventilii-graph/commit/9aa8416338a99d9bcbefa174b799cb895fc07999))
+
 ## [1.10.0](https://github.com/AntonioVentilii/ventilii-graph/compare/v1.9.0...v1.10.0) (2026-11-27)
 
 
