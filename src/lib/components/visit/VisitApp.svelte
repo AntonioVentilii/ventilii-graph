@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { FileText, Mail, ShieldCheck, Sparkles } from '@lucide/svelte';
+	import { onMount } from 'svelte';
 	import Footer from '#lib/components/layout/Footer.svelte';
 	import ThemeToggle from '#lib/components/layout/ThemeToggle.svelte';
 	import VisitDiff from '#lib/components/visit/VisitDiff.svelte';
 	import { portfolioData } from '#lib/services/portfolio.services.ts';
+	import { trackVisit } from '#lib/services/visit-track.services.ts';
 	import { ASK_COPY, askPath } from '#lib/utils/ask-copy.utils.ts';
 	import { cvPath, mapPath } from '#lib/utils/locale.utils.ts';
 	import { VISIT_COPY as t } from '#lib/utils/visit-copy.utils.ts';
@@ -24,9 +26,16 @@
 		{ label: t.cv, href: cvPath('en'), icon: FileText },
 		{ label: person.email, href: `mailto:${person.email}`, icon: Mail }
 	];
+
+	let root: HTMLElement;
+
+	onMount(() => trackVisit({ slug: recipient.slug, root }));
 </script>
 
-<div class="page-aurora flex min-h-dvh flex-col font-sans text-fg selection:bg-selection/40">
+<div
+	bind:this={root}
+	class="page-aurora flex min-h-dvh flex-col font-sans text-fg selection:bg-selection/40"
+>
 	<header class="mx-auto flex w-full max-w-4xl items-center justify-between gap-3 px-4 pt-5">
 		<a
 			class="rounded-md text-sm font-semibold text-fg outline-hidden transition hover:text-accent focus-visible:ring-2 focus-visible:ring-accent"

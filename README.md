@@ -103,6 +103,28 @@ could live with seeing published.
 `static/.well-known/security.txt` points reports at the same page; renew its
 `Expires` before 2027-11-01.
 
+## Visit page analytics
+
+Each visit page (`/for/<slug>/`) posts its own events to `POST /api/visit`:
+`open` on load, `click` with the link followed, `leave` with the seconds the
+page was in view. Nothing is shown to the reader, and nothing identifies
+them: no IP, no user agent, no cookie, only a random id per browser tab. The
+API appends one JSON line per event to `/data/visits.jsonl` on the
+`ventilii_data` volume (`fly.toml`), at most `VISIT_EVENTS_PER_DAY` (default 2000) a day; `VISIT_LOG_FILE` moves the file. Each event is also logged as
+`{"event":"visit",...}`, so a live visit shows in `fly logs`.
+
+Create the volume once, before the first deploy that mounts it:
+
+```bash
+fly volumes create ventilii_data --region fra --size 1 -a ventilii-graph
+```
+
+Read the log:
+
+```bash
+fly ssh console -a ventilii-graph -C "cat /data/visits.jsonl"
+```
+
 ## Deployment
 
 `release-please` owns versions and tags: when its release PR merges it cuts a

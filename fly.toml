@@ -35,6 +35,13 @@ primary_region = "fra"
   min_machines_running = 1
   max_machines_running = 1
 
+# The visit pages' event log (/data/visits.jsonl, see server/visit-log.ts).
+# Create the volume once, before the first deploy with this block:
+#   fly volumes create ventilii_data --region fra --size 1 -a ventilii-graph
+[mounts]
+  source = "ventilii_data"
+  destination = "/data"
+
 # nginx serves the prerendered home page on `/` (HTTP 200), so `/` doubles as
 # the liveness probe.
 [[http_service.checks]]

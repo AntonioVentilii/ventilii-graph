@@ -16,6 +16,12 @@ if [ -n "${ANTHROPIC_FEDERATION_RULE_ID:-}" ] && [ -S /.fly/api ]; then
 	helper=$!
 fi
 
+# The visit pages' event log lives on the Fly volume at /data (fly.toml); the
+# API writes it as `api`. Without a volume (CI, a local run) the directory is
+# just part of the container and goes with it.
+mkdir -p /data
+chown api:api /data
+
 su-exec api node /srv/api/server.mjs &
 pids="$pids $!"
 

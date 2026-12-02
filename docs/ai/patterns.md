@@ -32,6 +32,12 @@ already in the code, named so nobody copies them.
   ids (`project:oisy`); `visitRows` resolves them to links, and a spec checks
   every id resolves (`src/lib/utils/visit.utils.spec.ts`). A fact the portfolio
   already holds is read from `portfolioData`, as the location is.
+- **A visit page reports its own use, quietly.** `trackVisit`
+  (`src/lib/services/visit-track.services.ts`) posts `open`, `click` and
+  `leave` to `/api/visit`, fire and forget, with nothing on screen.
+  `server/visit-log.ts` accepts only the kinds in `VISIT_EVENT_KINDS` for a slug
+  in `VISIT_RECIPIENTS` and stores no IP or user agent. A new kind of event is
+  one more entry in `VISIT_EVENT_KINDS` and one more case in `kindFields`.
 - **One locale list.** `LOCALES` (`src/lib/types/portfolio.types.ts`) is the
   list the `Locale` type, the menus, the hreflang links and the API read; every
   per-locale mapping (`HTML_LANG`, `OG_LOCALE`) is a `Record<Locale, string>` in
