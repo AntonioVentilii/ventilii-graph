@@ -8,12 +8,15 @@ import {
 	type AiResponse
 } from '../src/lib/types/ai.types.ts';
 import { LOCALES } from '../src/lib/types/portfolio.types.ts';
+import { VISIT_EVENT_PATH } from '../src/lib/types/visit-event.types.ts';
+import { VISIT_RECIPIENTS } from '../src/lib/utils/visit-recipients.utils.ts';
 import { cacheGet, cacheKey, cachePut, type Outcome } from './cache.ts';
 import { EFFORT, MODEL, auth, client, configured } from './claude.ts';
 import { createCostGuard, type Price } from './cost-guard.ts';
-import { portEnv, positiveNumberEnv } from './env.ts';
+import { optionalEnv, portEnv, positiveNumberEnv } from './env.ts';
 import { limitKey } from './limit-key.ts';
 import { SCHEMAS, SYSTEM_PROMPT, buildTurn, cleanResult, leaksNotes, readGuard } from './modes.ts';
+import { createVisitLog, parseVisitEvent } from './visit-log.ts';
 
 /**
  * The AI version's API: one JSON endpoint in front of the Claude API. It runs
@@ -402,6 +405,41 @@ const handleGenerate = async ({ req, res }: { req: IncomingMessage; res: ServerR
 	}
 };
 
+// --- the visit pages' events -------------------------------------------------
+
+// The volume Fly mounts at /data (fly.toml); outside Fly the append fails and
+// the events are only logged.
+const visitLog = createVisitLog({
+	file: optionalEnv('VISIT_LOG_FILE') ?? '/data/visits.jsonl',
+	maxPerDay: positiveNumberEnv({ name: 'VISIT_EVENTS_PER_DAY', fallback: 2000 })
+});
+const VISIT_SLUGS = VISIT_RECIPIENTS.map(({ slug }) => slug);
+
+const sendEmpty = ({ res, status }: { res: ServerResponse; status: number }) => {
+	res.writeHead(status, { 'cache-control': 'no-store' });
+	res.end();
+};
+
+const handleVisit = async ({ req, res }: { req: IncomingMessage; res: ServerResponse }) => {
+	let body: unknown;
+	try {
+		body = await readBody(req);
+	} catch {
+		body = undefined;
+	}
+	const event = parseVisitEvent({ body, slugs: VISIT_SLUGS });
+	if (!event) {
+		sendEmpty({ res, status: 400 });
+		return;
+	}
+	if (!isSameSite(req)) {
+		sendEmpty({ res, status: 403 });
+		return;
+	}
+	await visitLog.record(event);
+	sendEmpty({ res, status: 204 });
+};
+
 // Exported so the end-to-end spec can close it when it is done.
 // eslint-disable-next-line local-rules/prefer-object-params -- node:http's handler signature
 export const server = createServer((req, res) => {
@@ -413,6 +451,10 @@ export const server = createServer((req, res) => {
 	}
 	if (req.method === 'POST' && path === '/api/ai') {
 		void handleGenerate({ req, res });
+		return;
+	}
+	if (req.method === 'POST' && path === VISIT_EVENT_PATH) {
+		void handleVisit({ req, res });
 		return;
 	}
 	send({ res, status: 404, body: { ok: false, error: 'not_found' } });

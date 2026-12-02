@@ -45,7 +45,7 @@ src/lib/services/                        content, graph layout, the /ask client
 src/lib/stores/                          theme store, per-mode AI request state
 src/lib/components/{graph,panel,layout,ui,icons,cv,ai,visit}/
 src/routes/                              /, /cv/, /cv/it/, /cv/pt/, /ask/, /for/<slug>/, /sitemap.xml
-server/                                  the /ask API (index, env, claude, cost-guard, limit-key, cache, modes, knowledge, OIDC)
+server/                                  the /ask API and the visit log (index, env, claude, cost-guard, limit-key, cache, modes, knowledge, visit-log, OIDC)
 static/                                  shipped as is (llms.txt, robots.txt, CV PDF)
 ```
 

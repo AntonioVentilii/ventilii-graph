@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import type { Server } from 'node:http';
 import type { AiResponse } from '../src/lib/types/ai.types.ts';
+import { VISIT_RECIPIENTS } from '../src/lib/utils/visit-recipients.utils.ts';
 
 /**
  * The HTTP API end to end: index.ts starts its server on import, so the
@@ -12,6 +13,8 @@ import type { AiResponse } from '../src/lib/types/ai.types.ts';
 const { create, port } = vi.hoisted(() => {
 	const port = 20_000 + Math.floor(Math.random() * 20_000);
 	process.env.AI_PORT = String(port);
+	// Outside Fly there is no /data: point the visit log somewhere writable.
+	process.env.VISIT_LOG_FILE = `${process.env.TMPDIR ?? '/tmp'}/visits-${port}.jsonl`;
 	return { create: vi.fn(), port };
 });
 
@@ -302,6 +305,38 @@ describe('the API server', () => {
 			expect(over.body).toMatchObject({ ok: false, error: 'rate_limited' });
 			expect(Number(over.headers.get('retry-after'))).toBeGreaterThan(0);
 			expect(create).toHaveBeenCalledTimes(6);
+		});
+	});
+
+	describe('visit events', () => {
+		const [{ slug }] = VISIT_RECIPIENTS;
+		const visit = ({ body, headers = {} }: { body: unknown; headers?: Record<string, string> }) =>
+			fetch(`${BASE}/api/visit`, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json', ...headers },
+				body: JSON.stringify(body)
+			});
+
+		it('records an event for a known page with an empty 204', async () => {
+			const res = await visit({ body: { slug, session: 'v-test-1', kind: 'open' } });
+
+			expect(res.status).toBe(204);
+			await expect(res.text()).resolves.toBe('');
+		});
+
+		it('refuses an unknown page', async () => {
+			const res = await visit({ body: { slug: 'not-a-page', session: 'v-test-2', kind: 'open' } });
+
+			expect(res.status).toBe(400);
+		});
+
+		it('refuses a cross-site browser request', async () => {
+			const res = await visit({
+				body: { slug, session: 'v-test-3', kind: 'open' },
+				headers: { 'sec-fetch-site': 'cross-site' }
+			});
+
+			expect(res.status).toBe(403);
 		});
 	});
 });

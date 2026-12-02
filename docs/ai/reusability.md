@@ -13,6 +13,7 @@ PR of its own; do not write a second one beside it.
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/lib/services/portfolio.services.ts` | `portfolioData`: every fact on the site and in the AI's knowledge                                                                                                                                    |
 | `src/lib/types/portfolio.types.ts`       | `LOCALES`, `Locale`, `Localised`, `Person`, `Category`, `Experience`, `Project`, `ProjectStatus`, `Technology`, `Education`, `EducationDegree`, `LanguageEntry`, `AboutBlock`, `PortfolioData`       |
+| `src/lib/types/visit-event.types.ts`     | The visit pages' events: `VisitEvent`, `VISIT_EVENT_KINDS`, `VISIT_EVENT_LIMITS`, `VISIT_EVENT_PATH`, `MAILTO_TARGET`                                                                                |
 | `src/lib/types/ai.types.ts`              | The `/ask` contract: `AiMode`, `AiRequest` and its three modes, `AskResult`, `FitResult`, `DeckResult` and parts, `EvidenceRef`, `Guard`, `AiErrorCode`, `AiResponse`, `AiHealth`, `AI_INPUT_LIMITS` |
 
 ## Utils (`src/lib/utils/`)
@@ -70,6 +71,7 @@ PR of its own; do not write a second one beside it.
 | `services/graph-layout.services.ts` `CAT_W`, `CAT_H`, `LEAF_CENTER_H` and layout types | Node sizes and result types                               |
 | `services/ai.services.ts` `requestAi`                                                  | `POST /api/ai`, never throws except on abort              |
 | `services/ai.services.ts` `fetchAiHealth`                                              | `GET /api/ai/health`, `undefined` on failure              |
+| `services/visit-track.services.ts` `trackVisit`                                        | A visit page's `open`, `click` and `leave` events         |
 | `stores/ai-request.svelte.ts` `AiRequestState`                                         | Per-mode loading, result, error and guard, with abort     |
 | `stores/theme.store.ts` `theme`, `toggleTheme`, `initThemeFromStorage`                 | Light and dark mode                                       |
 
