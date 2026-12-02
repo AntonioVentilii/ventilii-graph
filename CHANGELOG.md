@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/AntonioVentilii/ventilii-graph/compare/v1.11.0...v1.12.0) (2026-12-02)
+
+
+### Features
+
+* **visit:** record visit page opens, clicks and reading time ([#141](https://github.com/AntonioVentilii/ventilii-graph/issues/141)) ([26976ae](https://github.com/AntonioVentilii/ventilii-graph/commit/26976aeedd1f144e93eb09928e3188953385573b))
+
 ## [1.11.0](https://github.com/AntonioVentilii/ventilii-graph/compare/v1.10.0...v1.11.0) (2026-11-29)
 
 
