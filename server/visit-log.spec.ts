@@ -106,6 +106,17 @@ describe('createVisitLog', () => {
 		expect((await readFile(file, 'utf8')).trim().split('\n')).toHaveLength(3);
 	});
 
+	it('counts the lines already in the file, so a restart keeps the cap', async () => {
+		const file = join(dir, 'visits.jsonl');
+		const now = () => new Date('2026-12-02T10:00:00Z');
+		const before = createVisitLog({ file, maxPerDay: 2, now });
+		await before.record({ ...base, kind: 'open' });
+		await before.record({ ...base, kind: 'open' });
+		const after = createVisitLog({ file, maxPerDay: 2, now });
+
+		await expect(after.record({ ...base, kind: 'open' })).resolves.toBeFalsy();
+	});
+
 	it('logs once and keeps serving when the file cannot be written', async () => {
 		const log = createVisitLog({ file: join(dir, 'missing', 'visits.jsonl'), maxPerDay: 10 });
 

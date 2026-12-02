@@ -1,4 +1,4 @@
-import { appendFile } from 'node:fs/promises';
+import { appendFile, readFile } from 'node:fs/promises';
 import {
 	MAILTO_TARGET,
 	VISIT_EVENT_KINDS,
@@ -74,7 +74,22 @@ export const parseVisitEvent = ({
 	return fields ? { slug: knownSlug, session, ...fields } : undefined;
 };
 
-/** Appends events to `file`, at most `maxPerDay` per UTC day; the rest are dropped. */
+// How many events `file` already holds for `day` (YYYY-MM-DD): every line
+// starts with its own timestamp. A missing or unreadable file holds none.
+const countDay = async ({ file, day }: { file: string; day: string }): Promise<number> => {
+	try {
+		const prefix = `{"ts":"${day}`;
+		return (await readFile(file, 'utf8')).split('\n').filter((l) => l.startsWith(prefix)).length;
+	} catch {
+		return 0;
+	}
+};
+
+/**
+ * Appends events to `file`, at most `maxPerDay` per UTC day; the rest are
+ * dropped. The day's count starts from the lines already in the file, so a
+ * restart does not reset the cap.
+ */
 export const createVisitLog = ({
 	file,
 	maxPerDay,
@@ -86,6 +101,7 @@ export const createVisitLog = ({
 }) => {
 	let day = '';
 	let count = 0;
+	let counted: Promise<void> = Promise.resolve();
 	let warned = false;
 
 	return {
@@ -95,7 +111,12 @@ export const createVisitLog = ({
 			if (today !== day) {
 				day = today;
 				count = 0;
+				// Added to, not assigned: events accepted while the file is read still count.
+				counted = countDay({ file, day: today }).then((existing) => {
+					count += existing;
+				});
 			}
+			await counted;
 			if (count >= maxPerDay) {
 				return false;
 			}

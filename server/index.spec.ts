@@ -313,7 +313,11 @@ describe('the API server', () => {
 		const visit = ({ body, headers = {} }: { body: unknown; headers?: Record<string, string> }) =>
 			fetch(`${BASE}/api/visit`, {
 				method: 'POST',
-				headers: { 'content-type': 'application/json', ...headers },
+				headers: {
+					'content-type': 'application/json',
+					'sec-fetch-site': 'same-origin',
+					...headers
+				},
 				body: JSON.stringify(body)
 			});
 
@@ -330,10 +334,15 @@ describe('the API server', () => {
 			expect(res.status).toBe(400);
 		});
 
-		it('refuses a cross-site browser request', async () => {
-			const res = await visit({
-				body: { slug, session: 'v-test-3', kind: 'open' },
-				headers: { 'sec-fetch-site': 'cross-site' }
+		it.each([
+			{ name: 'a cross-site browser request', site: 'cross-site' },
+			{ name: 'a request without Sec-Fetch-Site', site: undefined }
+		])('refuses $name', async ({ site }) => {
+			const headers: Record<string, string> = site ? { 'sec-fetch-site': site } : {};
+			const res = await fetch(`${BASE}/api/visit`, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json', ...headers },
+				body: JSON.stringify({ slug, session: 'v-test-3', kind: 'open' })
 			});
 
 			expect(res.status).toBe(403);

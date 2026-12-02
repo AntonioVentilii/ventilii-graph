@@ -420,6 +420,12 @@ const sendEmpty = ({ res, status }: { res: ServerResponse; status: number }) => 
 	res.end();
 };
 
+// Stricter than isSameSite: the visit page is always a browser, and every
+// browser that runs it sends Sec-Fetch-Site, so a request without it is not
+// the page. A forged header still passes; the daily cap bounds what that costs.
+const isVisitFromSite = (req: IncomingMessage): boolean =>
+	isSameSite(req) && req.headers['sec-fetch-site'] === 'same-origin';
+
 const handleVisit = async ({ req, res }: { req: IncomingMessage; res: ServerResponse }) => {
 	let body: unknown;
 	try {
@@ -432,7 +438,7 @@ const handleVisit = async ({ req, res }: { req: IncomingMessage; res: ServerResp
 		sendEmpty({ res, status: 400 });
 		return;
 	}
-	if (!isSameSite(req)) {
+	if (!isVisitFromSite(req)) {
 		sendEmpty({ res, status: 403 });
 		return;
 	}
