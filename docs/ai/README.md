@@ -1,8 +1,7 @@
 # docs/ai
 
-Agent docs for `ventilii-graph`. Start at [`AGENTS.md`](../../AGENTS.md); the
-universal rules are in
-[officina `standards/code.md`](https://github.com/AntonioVentilii/officina/blob/main/standards/code.md).
+Agent docs for `ventilii-graph`. Start at [`AGENTS.md`](../../AGENTS.md); the rules are in
+[`docs/ai/code-standard.md`](./code-standard.md).
 These pages only say what is true of this repository.
 
 | Page                               | What it holds                                                 |

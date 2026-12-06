@@ -1,8 +1,8 @@
 # Governance
 
 What an agent may change on its own, what it must ask about, and which doc to
-update for which change. The universal rules are in
-[officina `standards/code.md`](https://github.com/AntonioVentilii/officina/blob/main/standards/code.md).
+update for which change. The rules are in
+[`docs/ai/code-standard.md`](./code-standard.md).
 
 ## Generated and owned paths: never hand-edit
 

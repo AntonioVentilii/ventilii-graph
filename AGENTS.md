@@ -53,9 +53,8 @@ Full taxonomy and where new code goes: [`docs/ai/structure.md`](./docs/ai/struct
 
 ## The standard
 
-Every change follows the universal code standard:
-**https://github.com/AntonioVentilii/officina/blob/main/standards/code.md**.
-It is not copied here. This repository adds only:
+Every change follows the code standard:
+**[`docs/ai/code-standard.md`](./docs/ai/code-standard.md)**. This repository adds only:
 
 1. **Content lives once.** Every fact about Antonio is in
    `src/lib/services/portfolio.services.ts`. The map, the CV pages and the AI
@@ -82,7 +81,7 @@ It is not copied here. This repository adds only:
 7. **Writing.** No em dash anywhere, the site's copy included, and no en dash
    used as a break between spaces (history: `e97b0d7`, `835b854`). Use a colon,
    a comma or a middot. An en dash in a range with no spaces (`2019–2024`)
-   stays. Rule 14 of the universal standard.
+   stays. Rule 14 of the code standard.
 
 ## You are about to... read first
 
