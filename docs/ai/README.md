@@ -1,18 +1,18 @@
 # docs/ai
 
-Agent docs for `ventilii-graph`. Start at [`AGENTS.md`](../../AGENTS.md); the
-universal rules are in
-[officina `standards/code.md`](https://github.com/AntonioVentilii/officina/blob/main/standards/code.md).
+Agent docs for `ventilii-graph`. Start at [`AGENTS.md`](../../AGENTS.md); the rules are in
+[`docs/ai/code-standard.md`](./code-standard.md).
 These pages only say what is true of this repository.
 
-| Page                               | What it holds                                                 |
-| ---------------------------------- | ------------------------------------------------------------- |
-| [governance.md](./governance.md)   | Protected and generated paths, what needs asking, update map  |
-| [structure.md](./structure.md)     | Folder taxonomy, where new code goes, dependency direction    |
-| [patterns.md](./patterns.md)       | Patterns in use with examples, and the anti-patterns to avoid |
-| [reusability.md](./reusability.md) | Catalog of every shared component, util, service, type        |
-| [testing.md](./testing.md)         | How a change is verified, and the API's unit tests            |
-| [pr-and-ci.md](./pr-and-ci.md)     | Title convention, body, local gates, what CI runs             |
+| Page                                   | What it holds                                                                       |
+| -------------------------------------- | ----------------------------------------------------------------------------------- |
+| [code-standard.md](./code-standard.md) | The code standard: the numbered rules every change follows, and the truth hierarchy |
+| [governance.md](./governance.md)       | Protected and generated paths, what needs asking, update map                        |
+| [structure.md](./structure.md)         | Folder taxonomy, where new code goes, dependency direction                          |
+| [patterns.md](./patterns.md)           | Patterns in use with examples, and the anti-patterns to avoid                       |
+| [reusability.md](./reusability.md)     | Catalog of every shared component, util, service, type                              |
+| [testing.md](./testing.md)             | How a change is verified, and the API's unit tests                                  |
+| [pr-and-ci.md](./pr-and-ci.md)         | Title convention, body, local gates, what CI runs                                   |
 
 Workflows, read off the git history:
 
