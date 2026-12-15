@@ -28,7 +28,7 @@ RUN npm run prepare && npm run build && npm run build:api
 # musl; Dependabot moves the two digests.
 FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS node
 
-FROM nginx:alpine@sha256:713fc2ebfd92e8217db451477182ee91944b123d2b1ee9fd5a8c6e91ca6c3a11
+FROM nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
 # The API is one esbuild bundle with its dependencies inlined, so the runtime
 # needs only a Node binary (plus the libraries it links: the C++ runtime and,
 # on x86_64, libatomic), not node_modules.
