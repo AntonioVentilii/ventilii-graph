@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.12.1](https://github.com/AntonioVentilii/ventilii-graph/compare/v1.12.0...v1.12.1) (2026-12-15)
+
+
+### Documentation
+
+* **ai:** keep the code standard in this repository ([#145](https://github.com/AntonioVentilii/ventilii-graph/issues/145)) ([2f2d156](https://github.com/AntonioVentilii/ventilii-graph/commit/2f2d156d025d33282dc88b0f8981ec9d6b2f10fe))
+
+
+### Miscellaneous Chores
+
+* update CV PDF ([#147](https://github.com/AntonioVentilii/ventilii-graph/issues/147)) ([d5c4f61](https://github.com/AntonioVentilii/ventilii-graph/commit/d5c4f61db503cecd11d23c49226f2842f32fea0b))
+* update CV PDF ([#149](https://github.com/AntonioVentilii/ventilii-graph/issues/149)) ([04554a7](https://github.com/AntonioVentilii/ventilii-graph/commit/04554a7d7ef5130581f6e776c76c116703ddf8cc))
+
 ## [1.12.0](https://github.com/AntonioVentilii/ventilii-graph/compare/v1.11.0...v1.12.0) (2026-12-02)
 
 
