@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.2](https://github.com/AntonioVentilii/ventilii-graph/compare/v1.12.1...v1.12.2) (2026-12-17)
+
+
+### Miscellaneous Chores
+
+* update CV PDF ([#150](https://github.com/AntonioVentilii/ventilii-graph/issues/150)) ([dd43ac8](https://github.com/AntonioVentilii/ventilii-graph/commit/dd43ac8831101d474da1ae28e74e5a1803c6458a))
+
 ## [1.12.1](https://github.com/AntonioVentilii/ventilii-graph/compare/v1.12.0...v1.12.1) (2026-12-15)
 
 
