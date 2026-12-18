@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.12.3](https://github.com/AntonioVentilii/ventilii-graph/compare/v1.12.2...v1.12.3) (2026-12-18)
+
+
+### Continuous Integration
+
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 in /.github/actions/prepare ([#148](https://github.com/AntonioVentilii/ventilii-graph/issues/148)) ([d2abb8a](https://github.com/AntonioVentilii/ventilii-graph/commit/d2abb8af8aa67f6077c22a2cd6e5d28236404300))
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.3 ([#152](https://github.com/AntonioVentilii/ventilii-graph/issues/152)) ([89ef94d](https://github.com/AntonioVentilii/ventilii-graph/commit/89ef94d3f4f97176e23b50cd17b5af8fd845e76d))
+
 ## [1.12.2](https://github.com/AntonioVentilii/ventilii-graph/compare/v1.12.1...v1.12.2) (2026-12-17)
 
 
